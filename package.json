@@ -1,14 +1,14 @@
 {
   "name": "cloudnote",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
-    "dev": "wrangler pages dev public --d1 DB=cloudnote-db",
+    "dev": "wrangler dev",
     "db:local": "wrangler d1 execute cloudnote-db --local --file=./schema.sql",
     "db:remote": "wrangler d1 execute cloudnote-db --remote --file=./schema.sql",
-    "deploy": "wrangler pages deploy public"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.118.0"
   }
 }
