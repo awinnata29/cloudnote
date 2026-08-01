@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "cloudnote",
+	"pages_build_output_dir": "./public",
+	"compatibility_date": "2026-08-01",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "cloudnote-db",
+			"database_id": "4aa589e7-b9d9-42ec-9ade-9f2e494d4db0"
+		},
+		{
+			"binding": "cloudnote_db",
+			"database_name": "cloudnote-db",
+			"database_id": "4aa589e7-b9d9-42ec-9ade-9f2e494d4db0",
+			"remote": true
+		}
+	]
+}

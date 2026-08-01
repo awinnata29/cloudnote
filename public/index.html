@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>CloudNote — Notepad Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CloudNote home">
+      <span class="brand-mark">N</span>
+      <span>CloudNote</span>
+    </a>
+    <div class="top-actions">
+      <span id="saveStatus" class="save-status">Tersimpan lokal</span>
+      <button id="newBtn" class="button ghost" type="button">Catatan baru</button>
+      <button id="shareBtn" class="button primary" type="button">Bagikan</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-card">
+      <div class="editor-meta">
+        <input id="titleInput" class="title-input" maxlength="120" placeholder="Judul catatan" autocomplete="off" />
+        <div class="counter"><span id="charCount">0</span> karakter</div>
+      </div>
+      <textarea id="noteInput" class="note-input" placeholder="Mulai menulis sesuatu…" spellcheck="true"></textarea>
+      <footer class="editor-footer">
+        <span>Autosave aktif di perangkat ini</span>
+        <span class="shortcut">Ctrl / ⌘ + S</span>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="shareDialog" class="modal">
+    <form id="shareForm" method="dialog">
+      <button class="modal-close" value="cancel" aria-label="Tutup">×</button>
+      <p class="eyebrow">SHARE SECURELY</p>
+      <h2>Buat link dengan PIN</h2>
+      <p class="modal-copy">Penerima link harus memasukkan PIN untuk membaca catatan.</p>
+      <label for="pinInput">PIN (4–12 digit)</label>
+      <input id="pinInput" inputmode="numeric" pattern="[0-9]{4,12}" maxlength="12" placeholder="Contoh: 2718" required />
+      <p id="shareError" class="error" role="alert"></p>
+      <button id="createShareBtn" class="button primary wide" value="default">Buat link share</button>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal">
+    <form method="dialog">
+      <button class="modal-close" value="cancel" aria-label="Tutup">×</button>
+      <p class="eyebrow">LINK READY</p>
+      <h2>Catatan siap dibagikan</h2>
+      <p class="modal-copy">Kirim link dan PIN melalui saluran yang berbeda untuk keamanan tambahan.</p>
+      <div class="copy-row">
+        <input id="shareUrl" readonly />
+        <button id="copyBtn" class="button primary" type="button">Salin</button>
+      </div>
+      <p id="copyStatus" class="success"></p>
+    </form>
+  </dialog>
+
+  <dialog id="unlockDialog" class="modal" data-static="true">
+    <form id="unlockForm" method="dialog">
+      <p class="eyebrow">PROTECTED NOTE</p>
+      <h2>Catatan terkunci</h2>
+      <p class="modal-copy">Masukkan PIN yang diberikan pemilik catatan.</p>
+      <label for="unlockPin">PIN</label>
+      <input id="unlockPin" inputmode="numeric" maxlength="12" placeholder="Masukkan PIN" required autofocus />
+      <p id="unlockError" class="error" role="alert"></p>
+      <button id="unlockBtn" class="button primary wide" value="default">Buka catatan</button>
+      <a href="/" class="back-link">Buat catatan sendiri</a>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
